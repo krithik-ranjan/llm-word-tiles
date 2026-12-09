@@ -1,0 +1,10 @@
+body {
+    background-color: #14250d;
+    color:  #1bbc68;
+    font-family: 'Geist Pixel', sans-serif;
+    font-weight: 400;
+    margin: 0;
+}
+.root {
+    width: 100%;
+}
