@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { DragDropProvider, useDraggable, useDroppable } from '@dnd-kit/react'
 import { useSortable } from '@dnd-kit/react/sortable'
 import { CollisionPriority } from '@dnd-kit/abstract'
@@ -8,7 +8,6 @@ import './App.css'
 
 import { wordSet } from './data/words'
 import { TrigramModel } from './trigram'
-import { useMemo } from 'react'
 
 function WordTile({ index, word, group }) {
   const { ref } = useSortable({
@@ -68,6 +67,7 @@ function App() {
       's2': ['the', 'girl', 'was', 'tired', 'so', 'she', 'went', 'to', 'bed'],
       's3': ['we', 'played', 'games', 'until', 'the', 'sun', 'went', 'down'],
       's4': ['there', 'is', 'a', 'bird', 'on', 'the', 'roof'],
+      'c': wordSet
     }
   )
   // const [sentences, setSentences] = useState([[]])
