@@ -33,24 +33,43 @@ function buildVocab(sentences) {
   vocab.delete("")
   return vocab
 }
+function buildVocabFromSentences(sentences) {
+  const vocab = new Set()
+  for (const sentence of sentences) {
+    const words = tokenize(sentence)
+    for (const word of words) {
+      vocab.add(word.toLowerCase().trim())
+    }
+  }
+  vocab.delete("")
+  return vocab
+}
 
 export class TrigramModel {
   constructor(sentences, weights = [0.1, 0.2, 0.7]) {
-    /*  sentences: Object { 's0' : [], 's1' : [], ...}
+    /*  sentences: ['Sentence 1', 'Sentence 2', ...]]
     *   weights: [unigram, bigram, trigram] adding up to 1
     */
-    this.vocab = buildVocab(sentences)
+    this.training = sentences
+      .map((s) => s.toLowerCase().trim().split(/\s+/).filter(Boolean))
+      .filter((toks) => toks.length > 0)
+
+    this.vocab = new Set(this.training.flat())
     this.weights = weights
-
     this.symbols = [...this.vocab].sort()
+    this.symbols.push(END)
 
-    console.log(this.symbols)
+    // console.log(this.symbols)
 
     // Training set
-    this.training = Object.values(sentences)
-      .map((words) => words.map((w) => w.toLowerCase().trim()))
-      .filter((toks) => toks.length > 0)
+    // this.training = Object.values(sentences)
+    //   .map((words) => words.map((w) => w.toLowerCase().trim()))
+    //   .filter((toks) => toks.length > 0)
+    // this.training = sentences
+    console.log("Training tokens:", this.training)
+    // console.log("Vocabulary:", this.vocab)
     this.trainingSet = new Set(this.training.map((toks) => toks.join(" ")))
+    console.log("Training set:", this.trainingSet)
 
     // Counts
     this.uni = new Map()

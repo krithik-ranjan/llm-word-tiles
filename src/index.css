@@ -8,3 +8,32 @@ body {
 .root {
     width: 100%;
 }
+
+/* Style components globally */
+
+.Slider {
+    -webkit-appearance: none;
+    height: 20px;
+    background: #10450e;
+    outline: none;
+    opacity: 0.7;
+    transition: opacity .2s;
+    -webkit-transition: .2s;
+}
+.Slider:hover {
+    opacity: 1;
+}
+.Slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 18px;
+    background: #1bbc68;
+    cursor: pointer;
+}
+.Slider::-moz-range-thumb {
+    width: 16px;
+    height: 18px;
+    background: #1bbc68;
+    cursor: pointer;
+}

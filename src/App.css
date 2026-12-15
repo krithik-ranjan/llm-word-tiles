@@ -25,30 +25,90 @@
 }
 
 .SentenceBox {
-    width: calc(40% - 64px);
+    width: calc(50% - 64px);
     height: calc(100% - 40px);
     padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #10540e #14250d;
 }
 .WordSentence {
-    width: calc(100% - 40px);
-    min-height: 50px;
+    position:relative;
+    width: calc(100% -10px);
+    min-height: 75px;
     height: fit-content;
-    padding: 10px;
+    /* padding: 5px 0px; */
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
     gap: 10px;
-    /*background-color: #10540e;*/
+    /* background-color: #10540e; */
     border-bottom: 2px dashed #1bbc68;
+}
+.WordSentenceScroll {
+    width: calc(100% - 110px);
+    min-height: 45px;
+    padding: 10px;
+    /* padding-bottom: 10px; */
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scrollbar-color: #10540e #14250d;
+}
+.SentenceControls {
+    position: absolute;
+    right: 0;
+    padding-left: 10px;
+    height: 100%;
+    background-color: #14250d;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+.SentenceControls img {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+.SentenceAdd {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.DataBox {
+    position: relative; 
+    width: calc(25% - 106px);
+    height: calc(100% - 40px);
+    padding: 20px 40px; 
+    display: flex; 
+    flex-direction: column;
+    font-size: 1.2rem;
+    gap: 5px;
+    color: #1bbc68;
+    overflow-y: auto;
+}
+.DataBox h3 {
+    text-align: center;
+    color: #1bbc68;
+    margin: 0px;
+    margin-bottom: 10px;
 }
 
 .ModelBox {
     position: relative;
-    width: calc(30% - 104px);
+    width: calc(25% - 108px);
     height: calc(100% - 80px);
     padding: 40px;
     background-color: #0a0a0a;
@@ -69,10 +129,41 @@
     transparent 1px 2px,
     );
 }
+.ModelControls {
+    position: absolute;
+    bottom: 0;
+    width: calc(100% - 80px);
+    height: 80px;
+    font-size: 1rem;
+    text-shadow: none;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    z-index: 5;
+}
+.ModelControls img {
+    width: 20px;
+    cursor: pointer;
+}
+.ModelControls label {
+    min-width: 75px;
+}
+.GenInstr {
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: #148526;
+    text-shadow: none;
+    line-height: normal;
+}
+#tempSlider {
+    width: 60px;
+}
 #genBtn {
     position: absolute;
     bottom: 20px;
-    left: calc(50% - 70px);
+    right: 20px;
     width: 140px;
     min-height: 30px;
     font-family: 'Geist Pixel', sans-serif;
